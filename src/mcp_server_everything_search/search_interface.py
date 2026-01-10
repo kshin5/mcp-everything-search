@@ -215,6 +215,11 @@ class WindowsSearchProvider(SearchProvider):
         # If the query.query contains forward slashes, replace them with backslashes
         query = query.replace("/", "\\")
 
+        # Use default sort if not specified
+        from .everything_sdk import EVERYTHING_SORT_NAME_ASCENDING
+        if sort_by is None:
+            sort_by = EVERYTHING_SORT_NAME_ASCENDING
+
         return self.everything_sdk.search_files(
             query=query,
             max_results=max_results,

@@ -148,7 +148,8 @@ Add one of these configurations to your `claude_desktop_config.json` based on yo
     "command": "uvx",
     "args": ["mcp-server-everything-search"],
     "env": {
-      "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll"
+      "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll",
+      "PYTHONIOENCODING": "utf-8"
     }
   }
 }
@@ -165,13 +166,16 @@ Add one of these configurations to your `claude_desktop_config.json` based on yo
     "command": "python",
     "args": ["-m", "mcp_server_everything_search"],
     "env": {
-      "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll"
+      "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll",
+      "PYTHONIOENCODING": "utf-8"
     }
   }
 }
 ```
 
 </details>
+
+> **Note for Windows users**: The `PYTHONIOENCODING=utf-8` environment variable is required for proper handling of non-ASCII characters (e.g., Japanese, Chinese, Korean) in file paths and search queries. Without this setting, search results containing non-ASCII characters may cause errors.
 
 <details>
 <summary>Linux and macOS</summary>
@@ -241,12 +245,13 @@ If you are doing local development, there are two ways to test your changes:
   "command": "uv",
   "args": [
     "--directory",
-    "/path/to/mcp-everything-search/src/mcp_server_everything_search",
+    "/path/to/mcp-everything-search",
     "run",
     "mcp-server-everything-search"
   ],
   "env": {
-    "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll"
+    "EVERYTHING_SDK_PATH": "path/to/Everything-SDK/dll/Everything64.dll",
+    "PYTHONIOENCODING": "utf-8"
   }
 }
 ```
