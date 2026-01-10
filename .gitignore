@@ -33,3 +33,10 @@ htmlcov/
 
 .history
 .aider*
+
+# Cursor IDE
+.specstory/
+.cursorindexingignore
+
+# Test files
+test_mcp.py

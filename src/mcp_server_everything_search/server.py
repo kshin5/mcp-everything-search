@@ -211,7 +211,7 @@ Search Syntax Guide:
 
         return [
             Tool(
-                name="search",
+                name="everything_search",
                 description=description,
                 inputSchema=UnifiedSearchQuery.get_schema_for_platform()
             )
@@ -219,7 +219,7 @@ Search Syntax Guide:
 
     @server.call_tool()
     async def call_tool(name: str, arguments: dict) -> List[TextContent]:
-        if name != "search":
+        if name != "everything_search":
             raise ValueError(f"Unknown tool: {name}")
 
         try:
@@ -313,7 +313,13 @@ Search Syntax Guide:
         await server.run(read_stream, write_stream, options, raise_exceptions=True)
 
 def configure_windows_console():
-    """Configure Windows console for UTF-8 output."""
+    """Configure Windows console for UTF-8 output.
+    
+    Note: For proper Japanese text support in MCP JSON responses,
+    the PYTHONIOENCODING=utf-8 environment variable must be set
+    when launching the server. This cannot be done via sys.stdout.reconfigure()
+    as it interferes with MCP's stdio communication.
+    """
     import ctypes
 
     if sys.platform == "win32":
@@ -328,8 +334,7 @@ def configure_windows_console():
         mode.value |= ENABLE_VIRTUAL_TERMINAL_PROCESSING
         kernel32.SetConsoleMode(handle, mode)
         
-        # Set UTF-8 encoding for console output
-        sys.stdout.reconfigure(encoding='utf-8')
+        # Only reconfigure stderr (stdout is used by MCP protocol)
         sys.stderr.reconfigure(encoding='utf-8')
 
 def main() -> None:
